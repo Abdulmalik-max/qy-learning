@@ -1,12 +1,116 @@
 {
     "brand": {
         "name": "qy-learning",
+        "atelier": "The Learning Atelier",
         "tagline": "The Learning Atelier — an independent home for deep craft and study"
     },
+    "common": {
+        "switchLanguage": "العربية",
+        "toggleTheme": "Toggle theme",
+        "loading": "Loading...",
+        "saveChanges": "Save changes",
+        "saving": "Saving...",
+        "signOut": "Sign out",
+        "backToLogin": "Back to sign in",
+        "arabic": "العربية",
+        "english": "English"
+    },
     "home": {
-        "eyebrow": "Foundation Online",
+        "eyebrow": "The Learning Atelier",
         "title": "A quieter space for serious learning.",
         "subtitle": "A bilingual Arabic and English educational marketplace built with editorial clarity.",
-        "switchLanguage": "العربية"
+        "signIn": "Sign in",
+        "createAccount": "Create account",
+        "openWorkspace": "Open Learning Workspace"
+    },
+    "auth": {
+        "asideQuote": "Deep learning does not need noise—it needs clarity, craft, and a calm place to think.",
+        "asideCaption": "One account unlocks your personal study desk, with instructor capabilities arriving cleanly in future milestones.",
+        "login": {
+            "eyebrow": "Welcome back",
+            "title": "Sign in to your account",
+            "subtitle": "Enter your email and password to open your learning workspace.",
+            "submit": "Sign in",
+            "submitting": "Signing in...",
+            "forgotLink": "Forgot your password?",
+            "noAccount": "New to qy-learning?",
+            "registerLink": "Create an account"
+        },
+        "register": {
+            "eyebrow": "Join the Atelier",
+            "title": "Create your learner account",
+            "subtitle": "Begin with a secure bilingual account designed for focused study.",
+            "submit": "Create account",
+            "submitting": "Creating account...",
+            "hasAccount": "Already have an account?",
+            "loginLink": "Sign in"
+        },
+        "forgot": {
+            "eyebrow": "Account recovery",
+            "title": "Reset your password",
+            "subtitle": "Enter the email associated with your account and we will send a secure reset link.",
+            "submit": "Send reset link",
+            "submitting": "Sending...",
+            "success": "If an account exists for this email, password reset instructions have been sent."
+        },
+        "reset": {
+            "eyebrow": "New credentials",
+            "title": "Set a new password",
+            "subtitle": "Choose a strong password of at least 10 characters to protect your account.",
+            "submit": "Update password",
+            "submitting": "Updating...",
+            "invalidLink": "This password reset link is incomplete or invalid. Please request a new one.",
+            "success": "Your password has been updated. You can now sign in with your new credentials."
+        },
+        "fields": {
+            "email": "Email address",
+            "emailPlaceholder": "name@example.com",
+            "password": "Password",
+            "passwordConfirm": "Confirm password",
+            "newPassword": "New password",
+            "newPasswordConfirm": "Confirm new password",
+            "firstName": "First name",
+            "lastName": "Last name",
+            "phoneNumber": "Phone number (optional)",
+            "preferredLanguage": "Preferred language"
+        },
+        "errors": {
+            "invalidEmail": "Please enter a valid email address.",
+            "required": "This field is required.",
+            "passwordMin": "Password must be at least 10 characters.",
+            "passwordMismatch": "Passwords do not match.",
+            "generic": "Something went wrong. Please try again."
+        }
+    },
+    "workspace": {
+        "nav": {
+            "desk": "Study Desk",
+            "profile": "Profile"
+        },
+        "dashboard": {
+            "greeting": "Welcome, {name}",
+            "eyebrow": "Personal Learning Workspace",
+            "subtitle": "Your calm study desk to track learning progress, organize goals, and manage your account.",
+            "accountStatus": "Account Status",
+            "activeLearner": "Active Learner",
+            "memberSince": "Member Since",
+            "language": "Preferred Language",
+            "coursesTitle": "Course Library Coming Soon",
+            "coursesEmpty": "Your account is active and ready. Enrolled courses and lesson progress will appear here as soon as the course catalog launches in the next milestone.",
+            "profileCta": "Review & Update Profile",
+            "roadmapTitle": "What Arrives Next in the Atelier",
+            "roadmapItems": {
+                "one": "Instructor onboarding and structured curriculum authoring.",
+                "two": "Bilingual course discovery, categories, and editorial search.",
+                "three": "Distraction-free video player and progress tracking."
+            }
+        },
+        "profile": {
+            "eyebrow": "Account Settings",
+            "title": "Profile & Preferences",
+            "subtitle": "Update your personal details and preferred interface language. Changes are saved directly to your account.",
+            "emailNote": "Your email address is your login identifier and cannot be changed here.",
+            "updatedSuccess": "Your profile has been updated successfully."
+        }
     }
 }

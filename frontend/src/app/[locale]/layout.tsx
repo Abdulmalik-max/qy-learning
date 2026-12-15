@@ -3,6 +3,7 @@ import { Amiri, Fraunces, IBM_Plex_Sans_Arabic, Plus_Jakarta_Sans } from "next/f
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages } from "next-intl/server";
+import { AuthProvider } from "@/features/auth/auth-context";
 
 import { routing } from "@/i18n/routing";
 import "@/styles/globals.css";
@@ -63,7 +64,7 @@ export default async function LocaleLayout({
         >
             <body className="min-h-screen bg-canvas text-ink antialiased">
                 <NextIntlClientProvider messages={messages}>
-                    {children}
+                    <AuthProvider>{children}</AuthProvider>
                 </NextIntlClientProvider>
             </body>
         </html>
