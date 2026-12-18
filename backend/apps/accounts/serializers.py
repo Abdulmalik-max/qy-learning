@@ -1,5 +1,6 @@
 from django.contrib.auth import get_user_model
 from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ObjectDoesNotExist
 from django.core.exceptions import ValidationError as DjangoValidationError
 from rest_framework import serializers
 
@@ -10,6 +11,7 @@ User = get_user_model()
 
 class UserProfileSerializer(serializers.ModelSerializer):
     full_name = serializers.CharField(read_only=True)
+    instructor_status = serializers.SerializerMethodField()
 
     class Meta:
         model = User
@@ -22,6 +24,7 @@ class UserProfileSerializer(serializers.ModelSerializer):
             "phone_number",
             "profile_picture",
             "preferred_language",
+            "instructor_status",
             "is_staff",
             "date_joined",
             "updated_at",
@@ -30,10 +33,17 @@ class UserProfileSerializer(serializers.ModelSerializer):
             "id",
             "email",
             "full_name",
+            "instructor_status",
             "is_staff",
             "date_joined",
             "updated_at",
         )
+
+    def get_instructor_status(self, obj: User) -> str | None:
+        try:
+            return obj.instructor_profile.status
+        except ObjectDoesNotExist:
+            return None
 
     def validate_first_name(self, value: str) -> str:
         cleaned = value.strip()

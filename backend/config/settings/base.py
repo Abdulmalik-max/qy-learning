@@ -43,6 +43,9 @@ THIRD_PARTY_APPS = [
 LOCAL_APPS = [
     "apps.common",
     "apps.accounts",
+    "apps.instructors",
+    "apps.catalog",
+    "apps.courses",
 ]
 
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
@@ -143,6 +146,7 @@ REST_FRAMEWORK = {
         "auth_login": "10/minute",
         "auth_password_reset": "5/hour",
         "auth_token_refresh": "30/minute",
+        "instructor_apply": "5/hour",
     },
     "DEFAULT_RENDERER_CLASSES": (
         "rest_framework.renderers.JSONRenderer",

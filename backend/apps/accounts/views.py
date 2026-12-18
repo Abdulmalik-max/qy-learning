@@ -84,6 +84,9 @@ class LoginView(APIView):
     authentication_classes = []
     throttle_scope = "auth_login"
 
+    def get_authenticate_header(self, request) -> str:
+        return 'Bearer realm="api"'
+
     @extend_schema(
         tags=["Auth"],
         summary="Log in with email and password",
@@ -112,6 +115,9 @@ class TokenRefreshView(APIView):
     authentication_classes = []
     throttle_scope = "auth_token_refresh"
 
+    def get_authenticate_header(self, request) -> str:
+        return 'Bearer realm="api"'
+    
     @extend_schema(
         tags=["Auth"],
         summary="Rotate refresh token and issue a fresh access cookie",
