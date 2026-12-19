@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpen, LogOut, User } from "lucide-react";
+import { BookOpen, GraduationCap, LogOut, User } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, type ReactNode } from "react";
 
@@ -80,6 +80,20 @@ export default function WorkspaceLayout({ children }: { children: ReactNode }) {
                             );
                         })}
                     </nav>
+                    <div className="border-t border-hairline pt-4">
+                        <Link
+                            href={user.instructor_status === "approved" ? "/studio" : "/studio/apply"}
+                            className="inline-flex w-full items-center gap-3 rounded-md border border-hairline bg-elevated px-3.5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-brand hover:text-brand"
+                        >
+                            <GraduationCap className="h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
+                            <span>
+                                {user.instructor_status === "approved"
+                                    ? t("workspace.nav.studio")
+                                    : t("workspace.nav.teach")}
+                            </span>
+                        </Link>
+                    </div>
+
                 </div>
 
                 <div className="mt-6 hidden space-y-4 border-t border-hairline pt-5 lg:block">

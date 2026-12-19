@@ -1,4 +1,5 @@
 export type PreferredLanguage = "ar" | "en";
+export type InstructorStatus = "pending" | "approved" | "rejected" | "suspended";
 
 export interface UserProfile {
     id: string;
@@ -9,6 +10,7 @@ export interface UserProfile {
     phone_number: string;
     profile_picture: string | null;
     preferred_language: PreferredLanguage;
+    instructor_status: InstructorStatus | null;
     is_staff: boolean;
     date_joined: string;
     updated_at: string;

@@ -85,7 +85,9 @@
     "workspace": {
         "nav": {
             "desk": "Study Desk",
-            "profile": "Profile"
+            "profile": "Profile",
+            "teach": "Teach on qy-learning",
+            "studio": "Instructor Studio"
         },
         "dashboard": {
             "greeting": "Welcome, {name}",
@@ -111,6 +113,61 @@
             "subtitle": "Update your personal details and preferred interface language. Changes are saved directly to your account.",
             "emailNote": "Your email address is your login identifier and cannot be changed here.",
             "updatedSuccess": "Your profile has been updated successfully."
+        }
+    },
+    "studio": {
+        "badge": "Instructor Studio",
+        "nav": {
+            "courses": "My Courses",
+            "newCourse": "New Course",
+            "application": "Instructor Profile",
+            "backToDesk": "Back to Study Desk"
+        },
+        "status": {
+            "draft": "Draft",
+            "pending_review": "In Review",
+            "published": "Published",
+            "rejected": "Needs Revision",
+            "archived": "Archived"
+        },
+        "apply": {
+            "eyebrow": "Become an Instructor",
+            "title": "Teach inside The Learning Atelier",
+            "subtitle": "Your existing account stays active as a learner while gaining independent instructor authoring capabilities upon review.",
+            "headline": "Professional headline",
+            "headlinePlaceholder": "e.g., Backend Architect & Django / PostgreSQL Educator",
+            "expertise": "Primary areas of expertise",
+            "expertisePlaceholder": "e.g., Python, Software Architecture, Databases",
+            "bio": "Teaching bio & background",
+            "bioPlaceholder": "Describe your experience and the courses you plan to author (minimum 20 characters)...",
+            "websiteUrl": "Portfolio or personal website (optional)",
+            "submit": "Submit instructor application",
+            "resubmit": "Resubmit updated application",
+            "submitting": "Submitting...",
+            "pendingTitle": "Your application is under review",
+            "pendingBody": "We have received your instructor profile and will review it shortly.",
+            "approvedTitle": "You are an approved qy-learning instructor",
+            "approvedBody": "Your Instructor Studio is unlocked and ready for course authoring.",
+            "openStudio": "Open Instructor Studio",
+            "rejectedTitle": "Your application needs revision",
+            "rejectedReasonLabel": "Reviewer note:",
+            "suspendedTitle": "Instructor profile temporarily suspended",
+            "suspendedBody": "Please contact platform administration regarding your instructor account status.",
+            "submittedSuccess": "Your application has been submitted and is now pending review.",
+            "bioMin": "Please write at least 20 characters about your background."
+        },
+        "courses": {
+            "eyebrow": "Authoring Workspace",
+            "title": "Your Courses",
+            "subtitle": "Draft courses, structure sections and lessons, and submit for editorial review when ready.",
+            "createCta": "Create New Course",
+            "emptyTitle": "No courses authored yet",
+            "emptyBody": "Start drafting your first course. You can refine basics and curriculum incrementally before submitting for review.",
+            "sectionsCount": "{count} sections",
+            "lessonsCount": "{count} lessons",
+            "free": "Free",
+            "editCourse": "Edit course",
+            "rejectionNote": "Reviewer feedback: {reason}"
         }
     }
 }
