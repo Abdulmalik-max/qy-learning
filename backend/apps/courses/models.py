@@ -100,6 +100,20 @@ class Course(UUIDModel, TimeStampedModel):
                 name="course_free_must_be_zero_price",
             ),
         ]
+        indexes = [
+            models.Index(
+                fields=["status", "published_at"],
+                name="course_status_published_idx",
+            ),
+            models.Index(
+                fields=["status", "category", "language", "level"],
+                name="course_discovery_facets_idx",
+            ),
+            models.Index(
+                fields=["status", "is_free", "price"],
+                name="course_pricing_filter_idx",
+            ),
+        ]
 
     def save(self, *args, **kwargs) -> None:
         if not self.slug:

@@ -23,3 +23,53 @@ Copy the example environment file from the repository root and update secrets fo
 ```bash
 # Git Bash / Linux / macOS
 cp .env.example .env
+
+---
+
+### 3. Update `README.md`
+
+Add the category seeding command and Instructor Studio quick-start to Section 3 and Section 5 of `README.md`.
+
+In **Section 3 (Database Migrations & Administrator Account)**, add right after `createsuperuser`:
+
+```markdown
+Seed the default bilingual course categories (idempotent — safe to re-run):
+
+```bash
+docker compose exec backend python manage.py seed_categories
+
+In **Section 5 (Running Automated Tests & Quality Checks)**, update the pytest command so it covers all implemented apps:
+
+```markdown
+```bash
+# Run full test suite with coverage across all backend apps
+docker compose exec backend pytest --cov=apps --cov-report=term-missing
+
+# Run linter
+docker compose exec backend ruff check apps/ config/
+
+# Validate OpenAPI 3.0 schema (must report 0 errors, 0 warnings)
+docker compose exec backend python manage.py spectacular --validate --file /tmp/schema.yml
+
+---
+
+### 4. Final Verification & Git Commit for Milestone 2
+
+Run a full clean pass before committing Milestone 2:
+
+```powershell
+# Backend verification
+docker compose exec backend ruff check apps/ config/
+docker compose exec backend python manage.py spectacular --validate --file /tmp/schema.yml
+docker compose exec backend pytest
+
+# Frontend verification
+cd frontend
+npm run typecheck
+npm run build
+cd ..
+
+# Commit Milestone 2
+git status
+git add .
+git commit -m "feat: complete Milestone 2 (instructor onboarding, bilingual catalog, course authoring studio)"

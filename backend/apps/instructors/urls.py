@@ -5,6 +5,7 @@ from .views import (
     AdminInstructorReviewView,
     InstructorApplyView,
     InstructorMeView,
+    PublicInstructorDetailView,
 )
 
 urlpatterns = [
@@ -20,4 +21,5 @@ urlpatterns = [
         AdminInstructorReviewView.as_view(),
         name="instructor-admin-review",
     ),
+    path("<uuid:pk>/", PublicInstructorDetailView.as_view(), name="instructor-public-detail"),
 ]

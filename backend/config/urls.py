@@ -14,11 +14,11 @@ urlpatterns = [
     path("api/v1/auth/", include("apps.accounts.urls")),
     path("api/v1/instructors/", include("apps.instructors.urls")),
     path("api/v1/catalog/", include("apps.catalog.urls")),
+    path("api/v1/courses/", include("apps.courses.public_urls")),
     path("api/v1/studio/", include("apps.courses.urls")),
     path("api/schema/", SpectacularAPIView.as_view(), name="schema"),
     path("api/docs/", SpectacularSwaggerView.as_view(url_name="schema"), name="swagger-ui"),
     path("api/redoc/", SpectacularRedocView.as_view(url_name="schema"), name="redoc"),
 ]
-
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

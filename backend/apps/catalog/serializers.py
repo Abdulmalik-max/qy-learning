@@ -39,3 +39,19 @@ class CategorySerializer(serializers.ModelSerializer):
                     {"slug": ["A category with this slug already exists."]}
                 )
         return attrs
+
+class PublicCategorySerializer(serializers.ModelSerializer):
+    published_course_count = serializers.IntegerField(read_only=True, default=0)
+
+    class Meta:
+        model = Category
+        fields = (
+            "id",
+            "slug",
+            "name_ar",
+            "name_en",
+            "description_ar",
+            "description_en",
+            "display_order",
+            "published_course_count",
+        )

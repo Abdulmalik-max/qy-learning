@@ -148,6 +148,7 @@ REST_FRAMEWORK = {
         "auth_token_refresh": "30/minute",
         "instructor_apply": "5/hour",
         "studio_course_create": "20/hour",
+        "public_catalog": "120/minute",
     },
     "DEFAULT_RENDERER_CLASSES": (
         "rest_framework.renderers.JSONRenderer",

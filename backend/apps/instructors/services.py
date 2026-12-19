@@ -2,6 +2,8 @@ from django.db import transaction
 from django.utils import timezone
 from rest_framework.exceptions import ValidationError
 
+from apps.common.cache import invalidate_public_catalog_cache
+
 from .models import InstructorProfile
 
 
@@ -104,4 +106,5 @@ def review_instructor_application(
             "updated_at",
         ]
     )
+    invalidate_public_catalog_cache()
     return locked

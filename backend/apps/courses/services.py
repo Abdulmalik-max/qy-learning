@@ -8,6 +8,7 @@ from django.utils.text import slugify
 from rest_framework.exceptions import PermissionDenied, ValidationError
 
 from apps.catalog.models import Category
+from apps.common.cache import invalidate_public_catalog_cache
 from apps.instructors.models import InstructorProfile
 
 from .models import Course, Lesson, Section
@@ -114,6 +115,8 @@ def update_course(course: Course, **updates) -> Course:
         updated_fields.append(field)
 
     locked.save(update_fields=updated_fields)
+    if locked.status == Course.Status.PUBLISHED:
+        invalidate_public_catalog_cache()
     return locked
 
 
@@ -207,6 +210,7 @@ def review_course(
         raise ValidationError({"decision": ["Unsupported moderation decision."]})
 
     locked.save(update_fields=["status", "rejection_reason", "published_at", "updated_at"])
+    invalidate_public_catalog_cache()
     return locked
 
 

@@ -1,10 +1,11 @@
 # Project Structure — qy-learning
 
-## Milestone 1 Repository Layout
+## Current Repository Layout (Through Milestone 2)
 
 ```text
 qy-learning/
 ├── AGENTS.md
+├── README.md
 ├── docker-compose.yml
 ├── .env.example
 ├── .gitignore
@@ -38,21 +39,11 @@ qy-learning/
 │   │   ├── wsgi.py
 │   │   └── celery.py
 │   └── apps/
-│       ├── common/
-│       │   ├── models.py
-│       │   ├── views.py
-│       │   └── urls.py
-│       └── accounts/
-│           ├── models.py
-│           ├── managers.py
-│           ├── authentication.py
-│           ├── serializers.py
-│           ├── services.py
-│           ├── tasks.py
-│           ├── views.py
-│           ├── urls.py
-│           ├── admin.py
-│           └── tests/
+│       ├── common/                  # UUIDModel, TimeStampedModel, /api/v1/health/
+│       ├── accounts/                # Custom User, Cookie-JWT Auth, CSRF, Celery reset
+│       ├── instructors/             # InstructorProfile, onboarding, admin review
+│       ├── catalog/                 # Bilingual Category taxonomy & seed_categories
+│       └── courses/                 # Course, Section, Lesson, Studio & Admin APIs
 └── frontend/
     ├── package.json
     ├── next.config.ts
@@ -62,24 +53,19 @@ qy-learning/
     └── src/
         ├── app/
         │   └── [locale]/
-        │       ├── (auth)/
-        │       │   ├── login/
-        │       │   ├── register/
-        │       │   ├── forgot-password/
-        │       │   └── reset-password/
-        │       ├── (workspace)/
-        │       │   ├── dashboard/
-        │       │   └── profile/
+        │       ├── (auth)/          # login, register, forgot-password, reset-password
+        │       ├── (workspace)/     # dashboard, profile (learner desk)
+        │       ├── (studio)/        # Instructor Studio: apply, courses list, new, [id]
         │       ├── layout.tsx
         │       └── page.tsx
         ├── components/
-        │   ├── ui/
-        │   └── layout/
+        │   ├── ui/                  # Customized Atelier primitives (Button, Input, Textarea, Badge, Card, Alert)
+        │   └── layout/              # LocaleSwitcher, ThemeToggle
         ├── features/
-        │   └── auth/
-        ├── hooks/
-        ├── i18n/
-        ├── lib/
-        ├── services/
-        ├── styles/
-        └── types/
+        │   ├── auth/                # AuthProvider & useAuth
+        │   └── studio/              # CourseStatusBadge, CourseBasicsForm, CurriculumBuilder
+        ├── i18n/                    # routing, request, navigation
+        ├── lib/                     # apiFetch (CSRF + 401 refresh), cn()
+        ├── services/                # auth, instructor, catalog, studio API services
+        ├── styles/                  # globals.css (Light/Dark Atelier tokens)
+        └── types/                   # auth, instructor, catalog, course TypeScript types

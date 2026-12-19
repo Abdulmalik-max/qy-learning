@@ -1,12 +1,17 @@
 from django.core.exceptions import ObjectDoesNotExist
+from django.db.models import Count, Prefetch, Sum
+from django.db.models.functions import Coalesce
 from django.shortcuts import get_object_or_404
 from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import status
-from rest_framework.permissions import IsAdminUser, IsAuthenticated
+from rest_framework.permissions import AllowAny, IsAdminUser, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from apps.courses.models import Course
+
 from .models import InstructorProfile
+from .public_serializers import PublicInstructorProfileSerializer
 from .serializers import (
     InstructorApplySerializer,
     InstructorProfileSerializer,
@@ -131,3 +136,42 @@ class AdminInstructorReviewView(APIView):
             rejection_reason=serializer.validated_data.get("rejection_reason", ""),
         )
         return Response(InstructorProfileSerializer(updated).data, status=status.HTTP_200_OK)
+
+class PublicInstructorDetailView(APIView):
+    permission_classes = [AllowAny]
+    authentication_classes = []
+    throttle_scope = "public_catalog"
+
+    @extend_schema(
+        tags=["Instructors"],
+        summary="Retrieve an approved instructor's public profile and published courses",
+        responses={200: PublicInstructorProfileSerializer},
+    )
+    def get(self, request, pk):
+        published_courses_qs = (
+            Course.objects.filter(
+                status=Course.Status.PUBLISHED,
+                category__is_active=True,
+            )
+            .select_related("category")
+            .annotate(
+                lesson_count=Count("sections__lessons", distinct=True),
+                total_duration_seconds=Coalesce(Sum("sections__lessons__duration_seconds"), 0),
+            )
+            .order_by("-published_at", "-created_at")
+        )
+
+        profile = get_object_or_404(
+            InstructorProfile.objects.select_related("user").prefetch_related(
+                Prefetch(
+                    "courses",
+                    queryset=published_courses_qs,
+                    to_attr="prefetched_published_courses",
+                )
+            ),
+            pk=pk,
+            status=InstructorProfile.Status.APPROVED,
+            user__is_active=True,
+        )
+        serializer = PublicInstructorProfileSerializer(profile, context={"request": request})
+        return Response(serializer.data, status=status.HTTP_200_OK)
